@@ -1,0 +1,7 @@
+<svg id="visual" viewBox="0 0 900 600" preserveAspectRatio="xMaxYMid slice" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+        version="1.1">
+        <rect x="0" y="0" width="900" height="600" fill="#F2F0F0"></rect>
+        <path
+            d="M587 0L588.2 25C589.3 50 591.7 100 586.2 150C580.7 200 567.3 250 524 300C480.7 350 407.3 400 362 450C316.7 500 299.3 550 290.7 575L282 600L0 600L0 575C0 550 0 500 0 450C0 400 0 350 0 300C0 250 0 200 0 150C0 100 0 50 0 25L0 0Z"
+            fill="#D8FFE6"></path>
+    </svg>

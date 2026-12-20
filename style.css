@@ -142,15 +142,106 @@
     --grey-15: #FFFFFF;
 }
 
-html, body {
+body {
     /* effetto per il click su elementi a che riportano alle section */
     scroll-behavior: smooth;
     margin: 0;
     padding: 0;
     overflow-x: hidden;
     font-family: 'Bricolage Grotesque', sans-serif;
-    /* min-height: 100dvh; */
+    
+    background-image: url('img/background/bg-home-curves-mobile-360x800.svg');
+    background-size: cover;
+    background-position: top right;
+    background-repeat: no-repeat;
+    background-attachment: scroll;
 }
+
+@media (min-width: 360px){
+    body{
+        background-image: url('img/background/home-mobile-360x800.svg');
+    }
+}
+
+@media (min-width: 412px){
+    body{
+        background-image: url('img/background/home-mobile-412x968.svg');
+    }
+}
+
+@media (min-width: 450px){
+    body{
+        background-image: url('img/background/home-mobile-450x900.svg');
+    }
+}
+
+@media (min-width: 744px){
+    body{
+        background-image: url('img/background/home-mobile-744x1133.svg');
+    }
+}
+
+@media (min-width: 768px){
+    body{
+        background-image: url('img/background/home-mobile-768x1024.svg');
+    }
+}
+
+@media (min-width: 820px){
+    body{
+        background-image: url('img/background/home-820x1180.svg');
+    }
+}
+
+@media (min-width: 1032px){
+    body{
+        background-image: url('img/background/home-1032x1376.svg');
+    }
+}
+
+@media (min-width: 1138px){
+    body{
+        background-image: url('img/background/home-1138x712.svg');
+    }
+}
+
+@media (min-width: 1280px){
+    body{
+        background-image: url('img/background/home-1280x720.svg');
+    }
+}
+
+@media (min-width: 1366px){
+    body{
+        background-image: url('img/background/home-1366x768.svg');
+    }
+}
+
+@media (min-width: 1536px){
+    body{
+        background-image: url('img/background/home-1536x864.svg');
+    }
+}
+
+@media (min-width: 1920px){
+    body{
+        background-image: url('img/background/home-1920x1080.svg');
+    }
+}
+
+@media (min-width: 2560px){
+    body{
+        background-image: url('img/background/home-2560x1440.svg');
+    }
+}
+
+@media (min-width: 3840px){
+    body{
+        background-image: url('img/background/home-3840x2160.svg');
+    }
+}
+
+
 
 .navbar {
     display: flex;
