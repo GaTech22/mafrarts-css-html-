@@ -141,10 +141,15 @@
     --grey-14: #EBECE9;
     --grey-15: #FFFFFF;
 }
+*, *::before, *::after {
+    box-sizing: border-box;
+}
 
+html {
+    scroll-behavior: smooth;
+}
 body {
     /* effetto per il click su elementi a che riportano alle section */
-    scroll-behavior: smooth;
     margin: 0;
     padding: 0;
     overflow-x: hidden;
@@ -248,17 +253,21 @@ body {
     align-items: center;
     justify-content: space-between;
     width: 100%;
-    height: clamp(100px, 10vw, 150px);
-    overflow-anchor: auto;
+    height: clamp(80px, 10vw, 130px);
+    padding-inline: clamp(20px, 8vw, 150px);
+}
+
+.logo-circle,
+.menu-icon {
+    position: relative;
+    z-index: 20; /* restano sempre sopra l'overlay */
 }
 
 .logo-circle {
     height: clamp(50px, 10vw, 80px);
     width: clamp(50px, 10vw, 80px);
-    margin-left: clamp(50px, 15vw, 150px);
     border-radius: 50%;
     background-color: var(--grey-13);
-    z-index: 10;
 }
 
 nav {
@@ -271,13 +280,14 @@ nav {
 }
 
 .menu-icon {
-    margin-right: clamp(50px, 15vw, 150px);
-    padding: 10px 15px 10px 15px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 15px;
     border: 2px solid var(--grey-11);
     border-radius: 15px;
     background-color: var(--grey-14);
     cursor: pointer;
-    z-index: 10;
 }
 
 .lines {
@@ -303,63 +313,58 @@ nav {
     display: block;
 }
 
-.hero {
-    position: absolute;
-    left: 0;
-    top: 0;
-    height: auto;
-    width: 100%;
-    max-width: 100%;
-    rotate: 180deg;
-}
-.shape1 {
+
+/* overlay navbar */
+.menu-overlay {
     display: none;
     position: fixed;
-    left: -28%;
-    top: -90%;
-    width: 150%;
-    height: 150%;
-    background-color: var(--grey-8);
-    clip-path: shape(from 0% 0%, line to 100% 0%, line to 100% 80%, curve to 0% 80% with 50% 120%);
-    rotate: -24deg;
-    z-index: 0;
+    inset: 0;
+    background-color: var(--grey-12);
+    z-index: 10;
+    /* Centramento su ogni schermo */
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: clamp(24px, 5vh, 48px);
 }
 
+#menu-toggle:checked ~ .menu-overlay {
+    display: flex;
+}
+/* opzioni menu */
 .menu {
-    position: absolute;
-    left: clamp(100px, 15vw, 180px);
-    top: clamp(100px, 10vw, 180px);
-    display: none;
     list-style: none;
-    z-index: 10;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: clamp(12px, 3vh, 32px);
 }
-.menu li {
-    margin: 0 0 clamp(10px, 5vw, 40px) 0;
-}
+
 .menu li a {
     text-decoration: none;
-    color: var(--grey-11);
+    color: var(--grey-8);
     font-size: clamp(20px, 5vw, 35px);
 }
+
 .social {
-    position: absolute;
     display: flex;
-    top: clamp(100px, 30vw + 50px, 500px);
-    /* top: 29vw; */
-    left: clamp(100px, 15vw, 150px);
-    height: clamp(50px, 25vw, 100px);
-    width: clamp(100px, 25vw, 300px);
+    align-items: center;
+    justify-content: center;
+    gap: clamp(16px, 3vw, 28px);
 }
-.social .facebook, .social .instagram, .social .whatsapp {
-    display: none;
-    height: clamp(30px, 5vw, 65px);
-    width: clamp(30px, 5vw, 65px);
+
+.social a {
+    display: block;
+    height: clamp(36px, 5vw, 56px);
+    width: clamp(36px, 5vw, 56px);
     background-color: var(--grey-13);
     border-radius: 50%;
-    margin: 20px 0 0 20px;
 }
 #menu-toggle:checked ~ .social .facebook,#menu-toggle:checked ~ .social .instagram,#menu-toggle:checked ~ .social .whatsapp {
-    display: inline-block;
+    display: inline-flex;
+
 }
 
 
