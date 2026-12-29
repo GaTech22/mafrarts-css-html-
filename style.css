@@ -1,3 +1,11 @@
+@font-face {
+    font-family: 'Bricolage Grotesque';
+    src: url('font/BricolageGrotesque-VariableFont.ttf') format('truetype');
+    font-weight: 200 800;
+    font-style: normal;
+    font-display: swap;
+}
+
 :root {
     
     /* --verde-acqua1: #1F4643;
@@ -139,6 +147,7 @@
     --grey-14: #EBECE9;
     --grey-15: #FFFFFF;
 }
+
 *, *::before, *::after {
     box-sizing: border-box;
 }
@@ -162,16 +171,6 @@ section {
     background-position: center;
     background-repeat: no-repeat;
 }
-.home {
-    background-image: url('img/background/home-mobile-360x800.svg');
-}
-
-@media (min-width: 1032px){
-    .home {
-        background-image: url('img/background/home-1032x1376.svg');
-    }
-}
-
 
 .navbar {
     /* fissa la navbar in cima alla pagina e la rende visibile sopra gli altri elementi */
@@ -199,6 +198,9 @@ section {
     width: clamp(50px, 10vw, 80px);
     border-radius: 50%;
     background-color: var(--grey-13);
+    background-image: url('img/prodotti/logo.png');
+    background-size: contain;
+    background-repeat: no-repeat;
 }
 
 nav {
@@ -215,9 +217,8 @@ nav {
     align-items: center;
     justify-content: center;
     padding: 10px 15px;
-    border: 2px solid var(--grey-11);
     border-radius: 15px;
-    background-color: var(--grey-14);
+    background-color: var(--grey-13);
     cursor: pointer;
 }
 
@@ -226,13 +227,16 @@ nav {
     height: clamp(20px, 5vw, 30px);
     width: auto;
 }
+.lines path {
+    fill: var(--grey-14);
+}
 
 .X {
     display: none;
     height: clamp(20px, 5vw, 35px);
     width: auto;
+    stroke: var(--grey-14);
 }
-
 
 #menu-toggle:checked ~ .menu-icon .lines {
     display: none;
@@ -291,5 +295,65 @@ nav {
     border-radius: 50%;
 }
 
+.home {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: flex-start;
+    /* spazio in alto per non finire sotto la navbar fissa */
+    padding-top: clamp(110px, 18vh, 220px);
+    background-image: url('/img/background/MA-figma/back-home/Ellipse-5-1.svg');
+    background-color: #F2F0F0;
+    overflow: hidden;
+}
+.home .goose {
+    position: absolute;
+    bottom: clamp(16px, 5vh, 48px);
+    width: clamp(260px, 85vw, 480px);
+    left: 60%;
+    transform: translateX(-50%);
+    aspect-ratio: 1/1;
+    background-image: url('/img/background/MA-figma/oca/oca.svg');
+    background-size: contain;
+    background-position: bottom center;
+    background-repeat: no-repeat;
+}
 
+.home h1 {
+    position: relative;
+    z-index: 2;
+    margin: 0;
+    font-size: clamp(36px, 8.5vw, 120px);
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: 0.14em; /* lettere distanziate come nel mockup */
+    color: var(--grey-4);
+}
+
+.home p {
+    position: relative;
+    z-index: 2;
+    margin: clamp(12px, 2vw, 24px) 0 0 0;
+    /* max-width calibrata per mandare a capo su 3 righe da mobile e 2 da desktop */
+    max-width: min(85%, 24ch);
+    font-size: clamp(15px, 2.2vw, 28px);
+    font-weight: 300;
+    line-height: 1.35;
+    letter-spacing: 0.04em;
+    color: var(--grey-7);
+}
+
+@media (min-width: 1032px){
+    .home {
+        background-image: url('/img/background/MA-figma/back-home/Ellipse-5.svg');
+    }
+    .home .goose {
+        left: auto;
+        transform: none;
+        right: clamp(20px, 4vw, 60px);
+        bottom: clamp(16px, 4vh, 48px);
+        width: clamp(320px, 38vw, 600px);
+        background-position: bottom right;
+    }
+}
 /* AGGIUSTA IL RESPONSIVE DESIGN PER IL MOBILE, IPAD E LAPTOP */
