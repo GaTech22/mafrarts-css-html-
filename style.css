@@ -323,17 +323,17 @@ nav {
     position: relative;
     z-index: 2;
     margin: 0;
-    font-size: clamp(36px, 8.5vw, 120px);
+    font-size: clamp(36px, 15vw, 80px);
     font-weight: 700;
     line-height: 1.05;
-    letter-spacing: 0.14em; /* lettere distanziate come nel mockup */
+    letter-spacing: 0.14em;
     color: var(--grey-4);
 }
 
 .home p {
     position: relative;
     z-index: 2;
-    margin: clamp(12px, 2vw, 24px) 0 0 0;
+    margin: clamp(12px, 8vw, 40px) 0 0 0;
     /* max-width calibrata per mandare a capo su 3 righe da mobile e 2 da desktop */
     max-width: min(85%, 24ch);
     font-size: clamp(15px, 2.2vw, 28px);
@@ -354,6 +354,14 @@ nav {
         bottom: clamp(16px, 4vh, 48px);
         width: clamp(320px, 38vw, 600px);
         background-position: bottom right;
+    }
+    .home h1 {
+        font-size: clamp(36px, 8.5vw, 120px);
+    }
+
+    .home p {
+        margin: clamp(12px, 2vw, 24px) 0 0 0;
+        font-size: clamp(15px, 2.2vw, 28px);
     }
 }
 /* AGGIUSTA IL RESPONSIVE DESIGN PER IL MOBILE, IPAD E LAPTOP */
